@@ -28,7 +28,70 @@ ComplexNumber ComplexNumber::operator-(const ComplexNumber &c){
 	return ComplexNumber(real-c.real,imag-c.imag);
 }
 
-//Write your code here
+//Write your code here.
+
+ComplexNumber ComplexNumber::operator*(const ComplexNumber &c){
+	return ComplexNumber((real*c.real - imag*c.imag), (real*c.imag + imag*c.real));
+}
+
+ComplexNumber ComplexNumber::operator/(const ComplexNumber &c){
+	double r = (pow(c.real,2) + pow(c.imag,2));
+	return ComplexNumber((real*c.real + imag*c.imag)/r, (imag*c.real - real*c.imag)/r);
+}
+
+bool ComplexNumber::operator==(const ComplexNumber &c){
+	return (real == c.real && imag == c.imag);
+}
+
+
+ComplexNumber operator+(double aa, const ComplexNumber &c){
+	return ComplexNumber(aa+c.real,c.imag);
+}
+
+ComplexNumber operator-(double aa, const ComplexNumber &c){
+	return ComplexNumber(aa-c.real,-c.imag);
+}
+
+
+ComplexNumber operator*(double aa,const ComplexNumber &c){
+	return ComplexNumber((aa*c.real), (aa*c.imag));
+}
+
+ComplexNumber operator/(double aa,const ComplexNumber &c){
+	double r = (pow(c.real,2) + pow(c.imag,2));
+	return ComplexNumber((aa*c.real)/r, (-aa * c.imag)/r);
+}
+
+bool operator==(double aa,const ComplexNumber &c){
+	return (aa == c.real && c.imag == 0);
+}
+
+double ComplexNumber::abs(){
+	return sqrt(pow(real,2) + pow(imag,2));
+}
+
+double ComplexNumber::angle(){
+	return atan2(imag,real) * 180/M_PI;
+}
+
+ostream &operator<<(ostream &os,const ComplexNumber &c){
+	if(c.real == 0 && c.imag == 0){
+		os << "0";
+	}else if(c.imag == 0){
+		os << c.real;
+	}else if(c.real == 0){
+		os << c.imag << "i";
+	}else{
+		if(c.imag < 0){
+			os << c.real << c.imag << "i";
+		}else{
+			os << c.real << "+" << c.imag << "i";
+		}
+	}
+	return os;
+}
+
+
 
 int main(){
 	ComplexNumber a(1.5,2),b(3.2,-2.5),c(-1,1.2);	
